@@ -100,6 +100,7 @@ const sortStoriesByPublishDateAsc = (stories: Story[]): Story[] =>
   );
 
 const generateEPub = async (story: Story) => {
+  const tocTitle = "Table of Contents";
   const book = new EPub(
     {
       title: story.frontmatter.title,
@@ -109,7 +110,7 @@ const generateEPub = async (story: Story) => {
       css: epubStyles,
       prependChapterTitles: false,
       numberChaptersInTOC: false,
-      tocTitle: story.frontmatter.title,
+      tocTitle,
     },
     [
       {
@@ -122,6 +123,7 @@ const generateEPub = async (story: Story) => {
 };
 
 const generateAnthologyEPub = async (stories: Story[]) => {
+  const tocTitle = "Table of Contents";
   const newest = stories[stories.length - 1];
   const book = new EPub(
     {
@@ -132,7 +134,7 @@ const generateAnthologyEPub = async (stories: Story[]) => {
       css: epubStyles,
       prependChapterTitles: false,
       numberChaptersInTOC: false,
-      tocTitle: SITE_TITLE,
+      tocTitle,
     },
     stories.map((story) => ({
       title: story.frontmatter.title,
